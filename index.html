@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Bistrot Gourmet - Commande & Réservation</title>
+    <!-- Bootstrap 5 CSS pour un design pro et rapide sans frais -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e67e22; /* Orange appétissant */
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #cf6d17;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .navbar {
+            background-color: rgba(44, 62, 80, 0.95);
+        }
+        /* SECTION 1: ACCUEIL */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        /* SECTION 2: MENU */
+        .menu-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        /* DESIGN GENERAL */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            margin-bottom: 50px;
+            font-weight: bold;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#accueil"><i class="fa-solid fa-utensils me-2"></i>BISTROT GOURMET</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Le Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reservation">Réservations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#histoire">Notre Histoire</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: ACCUEIL -->
+    <!-- ACTION CLIENT : Commander immédiatement pour maximiser le volume de ventes -->
+    <section id="accueil" class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-3">Service Rapide, Goût Inoubliable</h1>
+            <p class="lead mb-4">Découvrez nos plats préparés à la minute avec des ingrédients frais.</p>
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                <a href="#menu" class="btn btn-custom btn-lg px-4 gap-3"><i class="fa-solid fa-basket-shopping me-2"></i>Commander en Ligne</a>
+                <a href="#reservation" class="btn btn-outline-light btn-lg px-4">Réserver une Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: LE MENU INTERACTIF -->
+    <!-- ACTION CLIENT : Ajouter un plat au panier (Simulé ici par une alerte Click & Collect) -->
+    <section id="menu" class="bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Notre Menu Best-Seller</h2>
+            <div class="row g-4">
+                <!-- Plat 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 menu-card">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" class="card-img-top" alt="Burger">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Le Burger Gourmet</h5>
+                            <p class="card-text text-muted flex-grow-1">Bœuf frais, cheddar affiné, sauce secrète de la maison et frites fraîches.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="menu-price">14.90 $</span>
+                                <button onclick="ajouterAuPanier('Burger Gourmet')" class="btn btn-custom btn-sm"><i class="fa-solid fa-plus me-1"></i>Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plat 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100 menu-card">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500" class="card-img-top" alt="Pizza">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Pizza Burrata & Parme</h5>
+                            <p class="card-text text-muted flex-grow-1">Base tomate, mozzarella di bufala, jambon de Parme et burrata fraîche.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="menu-price">16.50 $</span>
+                                <button onclick="ajouterAuPanier('Pizza Burrata')" class="btn btn-custom btn-sm"><i class="fa-solid fa-plus me-1"></i>Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plat 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100 menu-card">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" class="card-img-top" alt="Salade">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Bowl Fraîcheur Saumon</h5>
+                            <p class="card-text text-muted flex-grow-1">Saumon mariné, avocat, riz vinaigré, mangue frais et graines de sésame.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="menu-price">13.20 $</span>
+                                <button onclick="ajouterAuPanier('Bowl Saumon')" class="btn btn-custom btn-sm"><i class="fa-solid fa-plus me-1"></i>Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: RÉSERVATIONS -->
+    <!-- ACTION CLIENT : Remplir le formulaire automatique pour libérer la ligne téléphonique -->
+    <section id="reservation">
+        <div class="container">
+            <h2 class="text-center section-title">Réserver une Table en 1 Minute</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card p-4 shadow-sm" style="border-radius: 15px;">
+                        <form id="formReservation" onsubmit="gererReservation(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nom Complet</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Téléphone</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Heure</label>
+                                    <input type="time" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Nombre d'invités</label>
+                                    <select class="form-select">
+                                        <option>1 personne</option>
+                                        <option selected>2 personnes</option>
+                                        <option>4 personnes</option>
+                                        <option>6 personnes et +</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-custom btn-lg w-100">Confirmer ma Réservation</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: NOTRE HISTOIRE & CLUB FIDÉLITÉ -->
+    <!-- ACTION CLIENT : S'abonner à la Newsletter pour obtenir une réduction immédiate -->
+    <section id="histoire" class="bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600" class="img-fluid rounded-3 shadow" alt="Cuisine">
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <h2 class="fw-bold mb-3">Une Passion Commencée en 2015</h2>
+                    <p class="text-muted">Nous servons plus de 500 clients par jour avec une exigence simple : la rapidité sans jamais faire de compromis sur la fraîcheur de nos produits locaux.</p>
+                    
+                    <!-- Bloc d'action de capture d'email -->
+                    <div class="p-4 bg-white rounded-3 shadow-sm mt-4">
+                        <h5 class="fw-bold text-dark"><i class="fa-solid fa-gift me-2 text-warning"></i>Rejoignez le Club VIP</h5>
+                        <p class="small text-muted">Inscrivez-vous pour recevoir un coupon de -10% direct sur votre prochain repas.</p>
+                        <form onsubmit="gererNewsletter(event)" class="input-group">
+                            <input type="email" class="form-control" placeholder="Votre meilleur e-mail" required>
+                            <button class="btn btn-custom" type="submit">Obtenir mes -10%</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT & ACCÈS DIRECT -->
+    <!-- ACTION CLIENT : Lancer l'itinéraire GPS d'un seul clic ou appeler directement -->
+    <section id="contact" class="text-white" style="background-color: var(--dark-color);">
+        <div class="container">
+            <h2 class="text-center section-title text-white">Où nous trouver ?</h2>
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <h4 class="fw-bold text-warning mb-3">Informations</h4>
+                    <p><i class="fa-solid fa-location-dot me-2 text-warning"></i> 75 Rue de la Gastronomie, 75001 Paris</p>
+                    <p><i class="fa-solid fa-clock me-2 text-warning"></i> Ouvert 7j/7 : 11h30 - 23h00</p>
+                </div>
+                <div class="col-md-4 text-md-center">
+                    <h4 class="fw-bold text-warning mb-3">Actions Rapides</h4>
+                    <!-- Bouton d'appel direct sur Mobile -->
+                    <a href="tel:+33123456789" class="btn btn-outline-light w-100 mb-2"><i class="fa-solid fa-phone me-2"></i>Appeler le Restaurant</a>
+                    <!-- Lien d'itinéraire Google Maps direct -->
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-warning w-100 text-dark fw-bold"><i class="fa-solid fa-route me-2"></i>Ouvrir dans Google Maps</a>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h4 class="fw-bold text-warning mb-3">Réseaux Sociaux</h4>
+                    <a href="#" class="text-white me-3 fs-3"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-white me-3 fs-3"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-white fs-3"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <hr class="mt-5 bg-secondary">
+            <p class="text-center small text-muted mb-0">© 2026 Bistrot Gourmet. Tous droits réservés.</p>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS Bundle avec Popper (Nécessaire pour le fonctionnement mobile) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts d'interaction (Gestion des actions clients) -->
+    <script>
+        function ajouterAuPanier(nomPlat) {
+            alert("🛒 " + nomPlat + " a été ajouté à votre panier Click & Collect !");
+        }
+
+        function gererReservation(event) {
+            event.preventDefault();
+            alert("📅 Demande reçue ! Un SMS de confirmation vient d'être envoyé pour valider votre table.");
+            document.getElementById('formReservation').reset();
+        }
+
+        function gererNewsletter(event) {
+            event.preventDefault();
+            alert("🎉 Merci ! Votre code promo de -10% a été envoyé à votre adresse e-mail.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
